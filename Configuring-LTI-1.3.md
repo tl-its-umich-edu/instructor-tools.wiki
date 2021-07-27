@@ -50,5 +50,6 @@ Fill in these fields
 * Auth audience: Leave Blank
 * Key set URL: `https://canvas.instructure.com/api/lti/security/jwks`
 * Key set: Leave Blank
-* Tool Key: Go to https://lti-ri.imsglobal.org/keygen/index and use the keys here
+* Tool Key: Press the + button to add a config if you don't have one or select one.
+   * Go to https://lti-ri.imsglobal.org/keygen/index and use the public/private keys here. You can re-use keys.
 * Deployment IDs: You need to get these from the platform (or have deployment ID check disabled)
