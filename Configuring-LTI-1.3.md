@@ -6,7 +6,7 @@ Click LTI 1.3 tools under PYLTI 1.3 Tool Config
 
 Fill in these fields
 * Title: <Something like Canvas Test>
-* Issuer: https://canvas.instructure.com
+* Issuer: `https://canvas.instructure.com`
 * Client ID: You need to get this from the platform
 
 * Auth Login URL: `https://canvas.instructure.com/api/lti/authorize_redirect`
