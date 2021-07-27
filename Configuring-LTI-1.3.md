@@ -15,8 +15,9 @@ Get this app started with NGROK (Docs TBD). Need to have the front and backend r
 ### Enable this LTI tool in a site
 * Go to your Site->Settings->Apps-> +Apps
 * Select "By Client ID" and use the ID above then install.
+* Refresh the page, then go into Navigation and enable the tool that was added.
 
-### Configure on localhost
+### Configure on localhost to work with Canvas
 Go to https://f1079d9f08c8.ngrok.io/admin
 
 Click LTI 1.3 tools under PYLTI 1.3 Tool Config
