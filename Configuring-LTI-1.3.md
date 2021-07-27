@@ -1,13 +1,31 @@
 ## This is a Work in Progress
-### NGrok Setup
-Get this app started with NGROK (Docs TBD). Need to have the front and backend running currently in dev so you need to an ngrok auth token.
+### ngrok Setup
+
+This app has to run two ngrok URL's, one for the front-end and one for the backend. To get this running you'll have to get an auth token for ngrok. You can still use the free account.
+
+* Go to https://ngrok.com/ and Click Login
+* You can just login with your Github account for easier connection
+* After this is done click your authtoken. You'll need this in a few seconds
+* In the code there is an example file called `ngrok.yml.sample`. Copy this file to `ngrok.yml` and fill in your auth token on the first line
+* Optional: You may need to install ngrok. There are a few ways of doing this but you can also [download the binary](https://ngrok.com/download)
+* Start ngrok with the command `ngrok start --config=ngrok.yml frontend backend`. It should start with 2 URLs. The one on 3000 is the "frontend" the one on 5000 is the "backend". If you leave this process running it should persist even though sleep. If you have a paid ngrok account you should get static URLs. You will need both front and backend URL's for future steps.
+
+### Canvas App Explorer setup
+
+* Before you can run and build Canvas App Explorer with LTI changes you'll need to copy `.env.sample` to `.env` and fill in the ngrok URL with `/dist/` as the public path for example:
+
+`PUBLIC_PATH=https://4ceee51cb5cb.ngrok.io/dist/`
+
+* This process should improve in future versions, and won't be needed for production
+* After it's started, run the migrations if you haven't recently `docker exec -it canvas_app_explorer python manage.py migrate` and it should be ready to run.
+
 
 ### Canvas Setup
 * Go to your Canvas Admin for your instance -> Developer Keys and select +LTI key
-* For the URL of the backend (port 5000) use the NGrok URL and get the config, you should be able to access it at an address like `https://f1079d9f08c8.ngrok.io/lti/config/`
+* For the URL of the backend (port 5000) use the ngrok URL and get the config, you should be able to access it at an address like `https://f1079d9f08c8.ngrok.io/lti/config/`
 * Select "Enter URL" from the Dropdown and paste the URL there for the config
 * Fill in an App Name like "Canvas App Explorer <my name>", your email
-* In the Redirect URLs use the URL of the NGrok with `/lti/launch` like `https://f1079d9f08c8.ngrok.io/lti/config/`
+* In the Redirect URLs use the URL of the ngrok with `/lti/launch` like `https://f1079d9f08c8.ngrok.io/lti/config/`
 * You can go back in and edit the name if you'd like at any time. You can also change the URLs
 * Note the ID like 85530000000000126, you'll need this a few places later
 * Click the button to turn this on
