@@ -24,19 +24,21 @@ This app has to run two ngrok URL's, one for the front-end and one for the backe
 * Go to your Canvas Admin for your instance -> Developer Keys and select +LTI key
 * For the URL of the backend (port 5000) use the ngrok URL and get the config, you should be able to access it at an address like `https://f1079d9f08c8.ngrok.io/lti/config/`
 * Select "Enter URL" from the Dropdown and paste the URL there for the config
-* Fill in an App Name like "Canvas App Explorer <my name>", your email
-* In the Redirect URLs use the URL of the ngrok with `/lti/launch` like `https://f1079d9f08c8.ngrok.io/lti/config/`
+* In the "Key Name" field, fill in an App Name like "Canvas App Explorer <my name>"
+* In the "Owner Email" field, enter your email
+* In the "Redirect URIs", use the URL of the ngrok with `/lti/launch` like `https://f1079d9f08c8.ngrok.io/lti/launch/`
+* Click "Save"
 * You can go back in and edit the name if you'd like at any time. You can also change the URLs
-* Note the ID like 85530000000000126, you'll need this a few places later
+* You are now in the list view of "Developer Keys". Note the newly added developer key has ID like 85530000000000126, you'll need this a few places later
 * Click the button to turn this on
 
 ### Enable this LTI tool in a site
-* Go to your Site->Settings->Apps-> +Apps
-* Select "By Client ID" and use the ID above then install.
+* Go to your Canvas Site, choose Settings->Apps->View App Configuration-> +Apps
+* Select "By Client ID" and use the ID above then click `Submit` and `Install`.
 * Refresh the page, then go into Navigation and enable the tool that was added.
 
 ### Configure on localhost to work with Canvas
-Go to https://f1079d9f08c8.ngrok.io/admin
+Login into the backend url (port 5000), for example: https://f1079d9f08c8.ngrok.io/admin
 
 Click LTI 1.3 tools under PYLTI 1.3 Tool Config
 
@@ -52,4 +54,4 @@ Fill in these fields
 * Key set: Leave Blank
 * Tool Key: Press the + button to add a config if you don't have one or select one.
    * Go to https://lti-ri.imsglobal.org/keygen/index and use the public/private keys here. You can re-use keys.
-* Deployment IDs: You need to get these from the platform (or have deployment ID check disabled)
+* Deployment IDs: You need to get these from the platform (go to Canvas->Admin->Settings->Apps, click on the Settings dropdown list and select `Deployment Id`), or have deployment ID check disabled
