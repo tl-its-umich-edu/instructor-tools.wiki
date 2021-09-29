@@ -55,3 +55,11 @@ Fill in these fields
 * Tool Key: Press the + button to add a config if you don't have one or select one.
    * Go to https://lti-ri.imsglobal.org/keygen/index and use the public/private keys here. You can re-use keys.
 * Deployment IDs: You need to get these from the platform (go to Canvas->Admin->Settings->Apps, click on the Settings dropdown list and select `Deployment Id`), or have deployment ID check disabled
+
+### Troubleshooting
+
+* Error: {"status":"bad_request","message":"Invalid redirect_uri"}
+* Solution: Check that you have a trailing slash in the Redirect URI in Canvas
+
+* Error: Server Error 500
+* Solution: Make sure you've added the correct information in the app PyLTI config
