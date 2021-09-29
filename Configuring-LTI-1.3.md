@@ -26,7 +26,7 @@ This app has to run two ngrok URL's, one for the front-end and one for the backe
 * Select "Enter URL" from the Dropdown and paste the URL there for the config
 * In the "Key Name" field, fill in an App Name like "Canvas App Explorer <my name>"
 * In the "Owner Email" field, enter your email
-* In the "Redirect URIs", use the URL of the ngrok with `/lti/launch` like `https://f1079d9f08c8.ngrok.io/lti/launch/`
+* In the "Redirect URIs", use the URL of the ngrok with `/lti/launch/` like `https://f1079d9f08c8.ngrok.io/lti/launch/`
 * Click "Save"
 * You can go back in and edit the name if you'd like at any time. You can also change the URLs
 * You are now in the list view of "Developer Keys". Note the newly added developer key has ID like 85530000000000126, you'll need this a few places later
