@@ -44,8 +44,10 @@ Click LTI 1.3 tools under PYLTI 1.3 Tool Config
 
 Fill in these fields
 * Title: <Something like Canvas Test>
-* Issuer: `https://canvas.instructure.com`
-* Client ID: This was the ID again from above
+* Issuer: `https://canvas.instructure.com` (This may not match your instance host name)
+* Client ID: This was the numeric again from the above configuration 
+
+I *believe* these settings below for URL should match the hostname that you're using, rather than be canvas.instructure.com.
 
 * Auth Login URL: `https://canvas.instructure.com/api/lti/authorize_redirect`
 * Auth Token URL: `https://canvas.instructure.com/login/oauth2/token`
@@ -63,3 +65,6 @@ Fill in these fields
 
 * Error: Server Error 500
 * Solution: Make sure you've added the correct information in the app PyLTI config
+
+* Error: iss https://canvas.instructure.com [client_id=12340000000000126] not found in settings
+* Check that the Issuer and client id in the PyLTI config match the values that are failing. These are the first two settings. 
