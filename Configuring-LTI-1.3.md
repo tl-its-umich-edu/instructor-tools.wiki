@@ -12,7 +12,7 @@ This app has to run two ngrok URL's, one for the front-end and one for the backe
 
 ### Canvas App Explorer setup
 
-* Before you can run and build Canvas App Explorer with LTI changes you'll need to copy `.env.sample` to `.env` and fill in the ngrok URL with `/dist/` as the public path for example:
+* Before you can run and build Canvas App Explorer with LTI changes you'll need to copy `.env.sample` to `.env` and fill in the ngrok frontend URL with `/dist/` as the public path for example:
 
 `PUBLIC_PATH=https://4ceee51cb5cb.ngrok.io/dist/`
 
