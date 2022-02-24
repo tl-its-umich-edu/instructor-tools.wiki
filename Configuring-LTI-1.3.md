@@ -23,7 +23,7 @@ This app has to run two ngrok URL's, one for the front-end and one for the backe
 ### Canvas Setup
 * Go to your Canvas Admin for your instance -> Developer Keys and select +LTI key
 * For the URL of the backend (port 5000) use the ngrok URL and get the config, you should be able to access it at an address like `https://f1079d9f08c8.ngrok.io/lti/config/`
-* Select "Enter URL" from the Dropdown and paste the URL there for the config
+* Select "Enter URL" from the Dropdown and paste the URL there for the JSON URL field
 * In the "Key Name" field, fill in an App Name like "Canvas App Explorer <my name>"
 * In the "Owner Email" field, enter your email
 * In the "Redirect URIs", use the URL of the ngrok with `/lti/launch/` like `https://f1079d9f08c8.ngrok.io/lti/launch/`
