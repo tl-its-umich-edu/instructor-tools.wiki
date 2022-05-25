@@ -29,9 +29,9 @@ Loophole has a similar setup without the configuration. Just follow the document
 * In the Redirect URL enter `https://f1079d9f08c8.ngrok.io/oauth/oauth-callback` with no trailing slash
 * Currently there are no scopes so just leave that unchecked and save it
 * Now in the .env above fill in the values
-* CANVAS_OAUTH_CLIENT_ID=<ID of the key from canvas like 12300000000023
-* CANVAS_OAUTH_CLIENT_SECRET=<Value when you click Show Key>
-* CANVAS_OAUTH_CANVAS_DOMAIN=<Domain of your canvas instance>
+* `CANVAS_OAUTH_CLIENT_ID=<ID of the key from canvas like 12300000000023>`
+* `CANVAS_OAUTH_CLIENT_SECRET=<Value when you click Show Key>`
+* `CANVAS_OAUTH_CANVAS_DOMAIN=<Domain of your canvas instance>`
 
 ### Canvas LTI Key
 
