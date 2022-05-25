@@ -12,13 +12,9 @@ This app has to run two ngrok URL's, one for the front-end and one for the backe
 
 ### Canvas App Explorer setup
 
-* Before you can run and build Canvas App Explorer with LTI changes you'll need to copy `.env.sample` to `.env` and fill in the ngrok frontend URL with `/dist/` as the public path for example:
+* Before you can run and build Canvas App Explorer with LTI changes you'll need to copy `.env.sample` to `.env` and fill in the required fields.
 
-`PUBLIC_PATH=https://4ceee51cb5cb.ngrok.io/dist/`
-
-* This process should improve in future versions, and won't be needed for production
 * After it's started, run the migrations if you haven't recently `docker exec -it canvas_app_explorer python manage.py migrate` and it should be ready to run.
-
 
 ### Canvas Setup
 * Go to your Canvas Admin for your instance -> Developer Keys and select +LTI key
