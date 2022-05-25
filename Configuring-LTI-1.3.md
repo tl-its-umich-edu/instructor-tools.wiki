@@ -1,28 +1,46 @@
-## This is a Work in Progress
-### ngrok Setup
+# This is a Work in Progress
+## ngrok/proxy Setup
 
-This app has to run two ngrok URL's, one for the front-end and one for the backend. To get this running you'll have to get an auth token for ngrok. You can still use the free account.
+This app previously had two ngrok URL's, but now only has one. You can use it with or without an Auth Token. You can also use the similar service [Loophole](https://loophole.cloud/) to create this proxy.
+
+Instructions for ngrok:
 
 * Go to https://ngrok.com/ and Click Login
 * You can just login with your Github account for easier connection
-* After this is done click your authtoken. You'll need this in a few seconds
+* After this is done click your authtoken. You'll need this in a few seconds.
 * In the code there is an example file called `ngrok.yml.sample`. Copy this file to `ngrok.yml` and fill in your auth token on the first line
 * Optional: You may need to install ngrok. There are a few ways of doing this but you can also [download the binary](https://ngrok.com/download)
-* Start ngrok with the command `ngrok start --config=ngrok.yml frontend backend`. It should start with 2 URLs. The one on 3000 is the "frontend" the one on 5000 is the "backend". If you leave this process running it should persist even though sleep. If you have a paid ngrok account you should get static URLs. You will need both front and backend URL's for future steps.
+* Start ngrok with the command `ngrok start --config=ngrok.yml backend`. It should start with 1 URLs on port 5000. If you leave this process running it should persist even though sleep with the same URL. If you have a paid ngrok account you should get static URLs. You will need both front and backend URL's for future steps.
 
-### Canvas App Explorer setup
+Loophole has a similar setup without the configuration. Just follow the documentation and then run it with `loophole http 5000`
+
+## Canvas Setup
+
+## Canvas App Explorer local setup
 
 * Before you can run and build Canvas App Explorer with LTI changes you'll need to copy `.env.sample` to `.env` and fill in the required fields.
-
 * After it's started, run the migrations if you haven't recently `docker exec -it canvas_app_explorer python manage.py migrate` and it should be ready to run.
 
-### Canvas Setup
+**In the following steps replace `https://f1079d9f08c8.ngrok.io` with whatever your proxy is. **
+
+### Canvas OAuth Token
+* Go to your Canvas Admin for your instance -> Developer Keys and select +API Key
+* Give the key a name and email
+* In the Redirect URL enter `https://f1079d9f08c8.ngrok.io/oauth/oauth-callback` with no trailing slash
+* Currently there are no scopes so just leave that unchecked and save it
+* Now in the .env above fill in the values
+* CANVAS_OAUTH_CLIENT_ID=<ID of the key from canvas like 12300000000023
+* CANVAS_OAUTH_CLIENT_SECRET=<Value when you click Show Key>
+* CANVAS_OAUTH_CANVAS_DOMAIN=<Domain of your canvas instance>
+
+### Canvas LTI Key
+
 * Go to your Canvas Admin for your instance -> Developer Keys and select +LTI key
 * For the URL of the backend (port 5000) use the ngrok URL and get the config, you should be able to access it at an address like `https://f1079d9f08c8.ngrok.io/lti/config/`
 * Select "Enter URL" from the Dropdown and paste the URL there for the JSON URL field
 * In the "Key Name" field, fill in an App Name like "Canvas App Explorer <my name>"
 * In the "Owner Email" field, enter your email
-* In the "Redirect URIs", use the URL of the ngrok with `/lti/launch/` like `https://f1079d9f08c8.ngrok.io/lti/launch/`
+* In the "Redirect URIs", use the URL of the ngrok with `/lti/launch/` like `https://f1079d9f08c8.ngrok.io/lti/launch/` with a trailing slash
 * Click "Save"
 * You can go back in and edit the name if you'd like at any time. You can also change the URLs
 * You are now in the list view of "Developer Keys". Note the newly added developer key has ID like 85530000000000126, you'll need this a few places later
@@ -34,7 +52,7 @@ This app has to run two ngrok URL's, one for the front-end and one for the backe
 * Refresh the page, then go into Navigation and enable the tool that was added.
 
 ### Configure on localhost to work with Canvas
-Login into the backend url (port 5000), for example: https://f1079d9f08c8.ngrok.io/admin
+Login into the backend url (port 5000), for example: https://f1079d9f08c8.ngrok.io/admin. To login you'll need to create a local admin user on the command line with a command like `docker exec -it canvas_app_explorer ./manage.py shell -c "from django.contrib.auth.models import User; User.objects.create_superuser('admin', 'admin@example.com', 'admin')"`. This will create a user as admin/admin. We plan to have a better way to initially provision this. 
 
 Click LTI 1.3 tools under PYLTI 1.3 Tool Config
 
@@ -64,3 +82,6 @@ I *believe* these settings below for URL should match the hostname that you're u
 
 * Error: iss https://canvas.instructure.com [client_id=12340000000000126] not found in settings
 * Check that the Issuer and client id in the PyLTI config match the values that are failing. These are the first two settings. 
+
+* Error: OAuth error invalid_request or Forbidden: /oauth/oauth-callback
+* You might need to clear out the database table `canvas_oauth_canvasoauth2token` until #175 is fixed as it could have outdated tokens. Also check your settings. 
