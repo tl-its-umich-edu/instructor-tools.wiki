@@ -31,7 +31,7 @@ Loophole has a similar setup without the configuration. Just follow the document
 * Now in the .env above fill in the values
 * `CANVAS_OAUTH_CLIENT_ID=<ID of the key from canvas like 12300000000023>`
 * `CANVAS_OAUTH_CLIENT_SECRET=<Value when you click Show Key>`
-* `CANVAS_OAUTH_CANVAS_DOMAIN=<Domain of your canvas instance>`
+* `CANVAS_OAUTH_CANVAS_DOMAIN=<Domain of your canvas instance like canvas.umich.edu>`
 
 ### Canvas LTI Key
 
