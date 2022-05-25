@@ -1,5 +1,4 @@
-# This is a Work in Progress
-## ngrok/proxy Setup
+# ngrok/proxy Setup
 
 This app previously had two ngrok URL's, but now only has one. You can use it with or without an Auth Token. You can also use the similar service [Loophole](https://loophole.cloud/) to create this proxy.
 
@@ -14,7 +13,7 @@ Instructions for ngrok:
 
 Loophole has a similar setup without the configuration. Just follow the documentation and then run it with `loophole http 5000`
 
-## Canvas Setup
+# Canvas Setup
 
 ## Canvas App Explorer local setup
 
@@ -23,7 +22,7 @@ Loophole has a similar setup without the configuration. Just follow the document
 
 **In the following steps replace `https://f1079d9f08c8.ngrok.io` with whatever your proxy is. **
 
-### Canvas OAuth Token
+## Canvas OAuth Token
 * Go to your Canvas Admin for your instance -> Developer Keys and select +API Key
 * Give the key a name and email
 * In the Redirect URL enter `https://f1079d9f08c8.ngrok.io/oauth/oauth-callback` with no trailing slash
@@ -33,7 +32,7 @@ Loophole has a similar setup without the configuration. Just follow the document
 * `CANVAS_OAUTH_CLIENT_SECRET=<Value when you click Show Key>`
 * `CANVAS_OAUTH_CANVAS_DOMAIN=<Domain of your canvas instance like canvas.umich.edu>`
 
-### Canvas LTI Key
+## Canvas LTI Key
 
 * Go to your Canvas Admin for your instance -> Developer Keys and select +LTI key
 * For the URL of the backend (port 5000) use the ngrok URL and get the config, you should be able to access it at an address like `https://f1079d9f08c8.ngrok.io/lti/config/`
@@ -46,7 +45,7 @@ Loophole has a similar setup without the configuration. Just follow the document
 * You are now in the list view of "Developer Keys". Note the newly added developer key has ID like 85530000000000126, you'll need this a few places later
 * Click the button to turn this on
 
-### Enable this LTI tool in a site
+## Enable this LTI tool in a site
 * Go to your Canvas Site, choose Settings->Apps->View App Configuration-> +Apps
 * Select "By Client ID" and use the ID above then click `Submit` and `Install`.
 * Refresh the page, then go into Navigation and enable the tool that was added.
@@ -72,7 +71,7 @@ I *believe* these settings below for URL should match the hostname that you're u
    * Go to https://lti-ri.imsglobal.org/keygen/index and use the public/private keys here. You can re-use keys.
 * Deployment IDs: You need to get these from the platform (go to Canvas->Admin->Settings->Apps, click on the Settings dropdown list and select `Deployment Id`), or have deployment ID check disabled
 
-### Troubleshooting
+## Troubleshooting
 
 * Error: {"status":"bad_request","message":"Invalid redirect_uri"}
 * Solution: Check that you have a trailing slash in the Redirect URI in Canvas
