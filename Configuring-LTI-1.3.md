@@ -73,14 +73,20 @@ I *believe* these settings below for URL should match the hostname that you're u
 
 ## Troubleshooting
 
-* Error: {"status":"bad_request","message":"Invalid redirect_uri"}
-* Solution: Check that you have a trailing slash in the Redirect URI in Canvas
+Error: {"status":"bad_request","message":"Invalid redirect_uri"}\
+Solution: Check that you have a trailing slash in the Redirect URI in Canvas
 
-* Error: Server Error 500
-* Solution: Make sure you've added the correct information in the app PyLTI config
+***
 
-* Error: iss https://canvas.instructure.com [client_id=12340000000000126] not found in settings
-* Check that the Issuer and client id in the PyLTI config match the values that are failing. These are the first two settings. 
+Error: Server Error 500\
+Solution: Make sure you've added the correct information in the app PyLTI config
 
-* Error: OAuth error invalid_request or Forbidden: /oauth/oauth-callback
-* You might need to clear out the database table `canvas_oauth_canvasoauth2token` until #175 is fixed as it could have outdated tokens. Also check your settings. 
+***
+
+Error: iss https://canvas.instructure.com [client_id=12340000000000126] not found in settings\
+Solution: Check that the Issuer and client id in the PyLTI config match the values that are failing. These are the first two settings. 
+
+***
+
+Error: OAuth error invalid_request or Forbidden: /oauth/oauth-callback\
+Solution: You might need to clear out the database table `canvas_oauth_canvasoauth2token` until #175 is fixed as it could have outdated tokens. Also check your settings. 
