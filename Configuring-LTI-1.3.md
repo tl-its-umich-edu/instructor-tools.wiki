@@ -90,3 +90,8 @@ Solution: Check that the Issuer and client id in the PyLTI config match the valu
 
 Error: OAuth error invalid_request or Forbidden: /oauth/oauth-callback\
 Solution: You might need to clear out the database table `canvas_oauth_canvasoauth2token` until #175 is fixed as it could have outdated tokens. Also check your settings. 
+
+***
+
+Error: LtiException: Unable to find deployment\
+Solution: Either set the .env variable `LTI_CONFIG_DISABLE_DEPLOYMENT_ID_VALIDATION=True` or configure the correct deployment Id in [Lti 1.3 tools] in the admin interface. 
