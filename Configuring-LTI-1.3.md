@@ -97,5 +97,5 @@ Solution: Either set the .env variable `LTI_CONFIG_DISABLE_DEPLOYMENT_ID_VALIDAT
 
 ***
 
-Error: refresh_token request failed to get a token: Error: invalid_grant
+Error: refresh_token request failed to get a token: Error: invalid_grant\
 Solution: clean/purge data from Docker environment, and restart localhost
