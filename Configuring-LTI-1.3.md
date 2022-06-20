@@ -98,8 +98,8 @@ Solution: Either set the .env variable `LTI_CONFIG_DISABLE_DEPLOYMENT_ID_VALIDAT
 ***
 
 Error: refresh_token request failed to get a token: Error: invalid_grant\
-Solution: This is due to the Canvas OAuth refresh_token is no longer valid inside canvas_oauth_canvasoauth2token table for the user. Clean/purge the user row in the canvas_oauth_canvasoauth2token and auth_user, then continue with OAuth authentication to establish new OAuth refresh_token. 
-`docker exec -it canvas_app_explorer_mysql mysql -u cae_user --password=cae_pw\
-mysql>use canvas_app_explorer_local\
-mysql>deletedelete from canvas_oauth_canvasoauth2token where user_id ='<user_id>'\
-mysql>delete from auth_user where id='<user_id>'`
+Solution: This is due to the Canvas OAuth refresh_token is no longer valid inside canvas_oauth_canvasoauth2token table for the user. Clean/purge the user row in the canvas_oauth_canvasoauth2token and auth_user, then continue with OAuth authentication to establish new OAuth refresh_token. \
+`docker exec -it canvas_app_explorer_mysql mysql -u cae_user --password=cae_pw`\
+`mysql>use canvas_app_explorer_local`\
+`mysql>deletedelete from canvas_oauth_canvasoauth2token where user_id ='<user_id>'`\
+`mysql>delete from auth_user where id='<user_id>'`
