@@ -98,4 +98,4 @@ Solution: Either set the .env variable `LTI_CONFIG_DISABLE_DEPLOYMENT_ID_VALIDAT
 ***
 
 Error: refresh_token request failed to get a token: Error: invalid_grant\
-Solution: clean/purge data from Docker environment, and restart localhost
+Solution: This is due to the Canvas OAuth refresh_token is no longer valid inside canvas_oauth_canvasoauth2token table for the user. Clean/purge the user row in the canvas_oauth_canvasoauth2token and auth_user, then continue with OAuth authentication to establish new OAuth refresh_token. 
