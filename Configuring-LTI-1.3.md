@@ -83,7 +83,7 @@ Solution: Make sure you've added the correct information in the app PyLTI config
 ***
 
 Error: iss https://canvas.instructure.com [client_id=12340000000000126] not found in settings\
-Solution: Check that the Issuer and client id in the PyLTI config match the values that are failing. These are the first two settings. 
+Solution: Check that the Issuer and client id in the PyLTI admin table match the values that are failing. These are the first two settings. Also if you haven't done the steps in this document it would explain this message and you need to add a PyLTI client ID.
 
 ***
 
