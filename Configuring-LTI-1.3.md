@@ -2,7 +2,7 @@
 
 This app previously had two ngrok URL's, but now only has one. You can use it with or without an Auth Token. You can also use the similar service like [Loophole](https://loophole.cloud/) to create this proxy.
 
-Instructions for ngrok with auth token:
+Instructions for ngrok with auth token (optional now):
 
 * Go to https://ngrok.com/ and Click Login
 * You can just login with your Github account for easier connection
