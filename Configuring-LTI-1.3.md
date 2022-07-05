@@ -1,8 +1,8 @@
 # ngrok/proxy Setup
 
-This app previously had two ngrok URL's, but now only has one. You can use it with or without an Auth Token. You can also use the similar service [Loophole](https://loophole.cloud/) to create this proxy.
+This app previously had two ngrok URL's, but now only has one. You can use it with or without an Auth Token. You can also use the similar service like [Loophole](https://loophole.cloud/) to create this proxy.
 
-Instructions for ngrok:
+Instructions for ngrok with auth token:
 
 * Go to https://ngrok.com/ and Click Login
 * You can just login with your Github account for easier connection
@@ -17,12 +17,11 @@ Loophole has a similar setup without the configuration. Just follow the document
 
 ## Canvas App Explorer local setup
 
-* Before you can run and build Canvas App Explorer with LTI changes you'll need to copy `.env.sample` to `.env` and fill in the required fields.
-* After it's started, run the migrations if you haven't recently `docker exec -it canvas_app_explorer python manage.py migrate` and it should be ready to run.
+* Before you can run and build Canvas App Explorer with LTI changes you'll need to copy `.env.sample` to `.env` and fill in the required fields. For easier dev it's recommended to set `LTI_CONFIG_DISABLE_DEPLOYMENT_ID_VALIDATION=True` and you have to set `CSRF_COOKIE_SECURE=True`
 
 **In the following steps replace `https://f1079d9f08c8.ngrok.io` with whatever your proxy is. **
 
-## Canvas OAuth Token
+## Create Canvas OAuth Token
 * Go to your Canvas Admin for your instance -> Developer Keys and select +API Key
 * Give the key a name and email
 * In the Redirect URL enter `https://f1079d9f08c8.ngrok.io/oauth/oauth-callback` with no trailing slash
@@ -32,7 +31,7 @@ Loophole has a similar setup without the configuration. Just follow the document
 * `CANVAS_OAUTH_CLIENT_SECRET=<Value when you click Show Key>`
 * `CANVAS_OAUTH_CANVAS_DOMAIN=<Domain of your canvas instance like canvas.umich.edu>`
 
-## Canvas LTI Key
+## Create Canvas LTI Key (You need to have the app accessible at this point to get the LTI config)
 
 * Go to your Canvas Admin for your instance -> Developer Keys and select +LTI key
 * Select "Enter URL" from the Dropdown list. For the JSON URL field, enter `https://f1079d9f08c8.ngrok.io/lti/config/`
@@ -45,12 +44,29 @@ Loophole has a similar setup without the configuration. Just follow the document
 * Click the button to turn this on
 
 ## Enable this LTI tool in a site
-* Go to your Canvas Site, choose Settings->Apps->View App Configuration-> +Apps
+* Go to your Canvas Site or Account, choose Settings->Apps->View App Configuration-> +Apps
 * Select "By Client ID" and use the ID above then click `Submit` and `Install`.
 * Refresh the page, then go into Navigation and enable the tool that was added.
 
-### Configure on localhost to work with Canvas
-Login into the backend url (port 5000), for example: https://f1079d9f08c8.ngrok.io/admin. To login you'll need to create a local admin user on the command line with a command like `docker exec -it canvas_app_explorer ./manage.py shell -c "from django.contrib.auth.models import User; User.objects.create_superuser('admin', 'admin@example.com', 'admin')"`. This will create a user as admin/admin. We plan to have a better way to initially provision this. 
+### Configure on LTI on server to work with Canvas
+
+## Initial setup
+
+Initially there's no way to login so a management utility was created to add the first LTI key. Run the command below, substituting the LTI client ID above here. Locally you'd run through Docker, or be in a shell on the container.
+
+`docker exec -it canvas_app_explorer ./manage.py manage_pylti --tool_key="LTI Key" --title="Canvas Test" --client_id=85530000000000126`
+
+You can additionally specify
+* `--platform` (Defaults to canvas.instructure.com)
+* `--deployment_ids` (Needs to be set unless the .env value `LTI_CONFIG_DISABLE_DEPLOYMENT_ID_VALIDATION=True` is set)
+  * You can specify multiple like `--deployment_ids` "303:43090cc0c11063fdf5b270094da05ed6e23ea6ad" "100:43090cc0c11063fdf5b270094da05ed6e23ea6ad"
+These are obtained from the External Apps Page on Canvas
+
+After this is setup, you should be able to launch into the app from Canvas. You can add other LTI keys through the admin or with this command. Once you launch with a user, you should promote someone to admin with this command, filling in "UPDATE_USERNAME=" with the user email that you want to promote. This will make that first user staff so you can get into the admin UI.
+
+`UPDATE_USERNAME="jonespm@umich.edu";docker exec -it canvas_app_explorer ./manage.py shell -c "from django.contrib.auth.models import User; User.objects.update_or_create(username='$UPDATE_USERNAME', defaults=dict(is_superuser=True, is_staff=True))"`
+
+## Manual setup via Admin
 
 Click LTI 1.3 tools under PYLTI 1.3 Tool Config
 
@@ -70,7 +86,7 @@ I *believe* these settings below for URL should match the hostname that you're u
    * Go to https://lti-ri.imsglobal.org/keygen/index and use the public/private keys here. You can re-use keys.
 * Deployment IDs: You need to get these from the platform (go to Canvas->Admin->Settings->Apps, click on the Settings dropdown list and select `Deployment Id`), or have deployment ID check disabled
 
-## Troubleshooting
+# Troubleshooting tips
 
 Error: {"status":"bad_request","message":"Invalid redirect_uri"}\
 Solution: Check that you have a trailing slash in the Redirect URI in Canvas
