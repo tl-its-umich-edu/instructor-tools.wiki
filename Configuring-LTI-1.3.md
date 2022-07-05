@@ -48,7 +48,7 @@ Loophole has a similar setup without the configuration. Just follow the document
 * Select "By Client ID" and use the ID above then click `Submit` and `Install`.
 * Refresh the page, then go into Navigation and enable the tool that was added.
 
-### Configure on LTI on server to work with Canvas
+# Configure on LTI on server to work with Canvas
 
 ## Initial setup
 
