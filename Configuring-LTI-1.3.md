@@ -15,9 +15,9 @@ Loophole has a similar setup without the configuration. Just follow the document
 
 # Canvas Setup
 
-## Canvas App Explorer local setup
+## Instructor Productivity Tools local setup
 
-* Before you can run and build Canvas App Explorer with LTI changes you'll need to copy `.env.sample` to `.env` and fill in the required fields. For easier dev it's recommended to set `LTI_CONFIG_DISABLE_DEPLOYMENT_ID_VALIDATION=True` and you have to set `CSRF_COOKIE_SECURE=True`
+* Before you can run and build Instructor Productivity Tools with LTI changes you'll need to copy `.env.sample` to `.env` and fill in the required fields. For easier dev it's recommended to set `LTI_CONFIG_DISABLE_DEPLOYMENT_ID_VALIDATION=True` and you have to set `CSRF_COOKIE_SECURE=True`
 
 **In the following steps replace `https://f1079d9f08c8.ngrok.io` with whatever your proxy is. **
 
@@ -38,7 +38,7 @@ Loophole has a similar setup without the configuration. Just follow the document
 
 * Go to your Canvas Admin for your instance -> Developer Keys and select +LTI key
 * Select "Enter URL" from the Dropdown list. For the JSON URL field, enter `https://f1079d9f08c8.ngrok.io/lti/config/`
-* In the "Key Name" field, fill in an App Name like "Canvas App Explorer <my name>"
+* In the "Key Name" field, fill in an App Name like "Instructor Productivity Tools <my name>"
 * In the "Owner Email" field, enter your email
 * In the "Redirect URIs", use the URL of the ngrok with `/lti/launch/` like `https://f1079d9f08c8.ngrok.io/lti/launch/` with a trailing slash
 * Click "Save"
