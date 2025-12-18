@@ -57,7 +57,7 @@ Loophole has a similar setup without the configuration. Just follow the document
 
 Initially there's no way to login so a management utility was created to add the first LTI key. Run the command below, substituting the LTI client ID above here. Locally you'd run through Docker, or be in a shell on the container.
 
-`docker exec -it canvas_app_explorer ./manage.py manage_pylti --tool_key="LTI Key" --title="Canvas Test" --client_id=85530000000000126`
+`docker exec -it instructor_tools ./manage.py manage_pylti --tool_key="LTI Key" --title="Canvas Test" --client_id=85530000000000126`
 
 You can additionally specify
 * `--platform` (Defaults to canvas.instructure.com)
@@ -67,7 +67,7 @@ These are obtained from the External Apps Page on Canvas
 
 After this is setup, you should be able to launch into the app from Canvas. You can add other LTI keys through the admin or with this command. Once you launch with a user, you should promote someone to admin with this command, filling in "UPDATE_USERNAME=" with the user email that you want to promote. This will make that first user staff so you can get into the admin UI.
 
-`UPDATE_USERNAME="jonespm@umich.edu";docker exec -it canvas_app_explorer ./manage.py shell -c "from django.contrib.auth.models import User; User.objects.update_or_create(username='$UPDATE_USERNAME', defaults=dict(is_superuser=True, is_staff=True))"`
+`UPDATE_USERNAME="jonespm@umich.edu";docker exec -it instructor_tools ./manage.py shell -c "from django.contrib.auth.models import User; User.objects.update_or_create(username='$UPDATE_USERNAME', defaults=dict(is_superuser=True, is_staff=True))"`
 
 ## Manual setup via Admin
 
@@ -118,8 +118,8 @@ Solution: Either set the .env variable `LTI_CONFIG_DISABLE_DEPLOYMENT_ID_VALIDAT
 
 Error: refresh_token request failed to get a token: Error: invalid_grant\
 Solution: This is due to the Canvas OAuth refresh_token is no longer valid inside canvas_oauth_canvasoauth2token table for the user. Clean/purge the user row in the canvas_oauth_canvasoauth2token and auth_user, then continue with OAuth authentication to establish new OAuth refresh_token. \
-`docker exec -it canvas_app_explorer_mysql mysql -u cae_user --password=cae_pw`\
-`mysql> use canvas_app_explorer_local`\
+`docker exec -it instructor_tools_mysql mysql -u cae_user --password=cae_pw`\
+`mysql> use instructor_tools_local`\
 `mysql> delete from canvas_oauth_canvasoauth2token where user_id ='<user_id>'`\
 `mysql> delete from auth_user where id='<user_id>'`
 
