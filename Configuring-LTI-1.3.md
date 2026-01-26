@@ -25,10 +25,7 @@ Loophole has a similar setup without the configuration. Just follow the document
 * Go to your Canvas Admin for your instance -> Developer Keys and select +API Key
 * Give the key a name and email
 * In the Redirect URL enter `https://f1079d9f08c8.ngrok.io/oauth/oauth-callback` with no trailing slash
-* Enable "Enforce Scopes", and check the checkboxes for the following three scopes: 
-    - under Tabs: `url:GET|/api/v1/courses/:course_id/tabs`
-    - under Tabs: `url:PUT|/api/v1/courses/:course_id/tabs/:tab_id`
-    - under Courses: `url:GET|/api/v1/courses/:id,`
+* Enable "Enforce Scopes", and check the scopes based on the settings inside[canvas_scopes.py](https://github.com/tl-its-umich-edu/instructor-tools/blob/main/backend/canvas_scopes.py)
 * Now in the .env above fill in the values
 * `CANVAS_OAUTH_CLIENT_ID=<ID of the key from canvas like 12300000000023>`
 * `CANVAS_OAUTH_CLIENT_SECRET=<Value when you click Show Key>`
