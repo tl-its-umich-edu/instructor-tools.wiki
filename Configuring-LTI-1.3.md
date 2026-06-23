@@ -54,13 +54,46 @@ Loophole has a similar setup without the configuration. Just follow the document
 
 Initially there's no way to login so a management utility was created to add the first LTI key. Run the command below, substituting the LTI client ID above here. Locally you'd run through Docker, or be in a shell on the container.
 
+```sh
+docker exec -it instructor_tools python manage.py manage_pylti \
+    --domain=prod \
+    --client_id=<canvas_client_id> \
+    --title="Instructor Productivity Tools" \
+    --tool_key=<tool_key_name> \
+    --deployment_ids <deployment_id_1> <deployment_id_2>
+```
+
 `docker exec -it instructor_tools ./manage.py manage_pylti --tool_key="LTI Key" --title="Canvas Test" --client_id=85530000000000126`
 
-You can additionally specify
-* `--platform` (Defaults to canvas.instructure.com)
-* `--deployment_ids` (Needs to be set unless the .env value `LTI_CONFIG_DISABLE_DEPLOYMENT_ID_VALIDATION=True` is set)
-  * You can specify multiple like `--deployment_ids` "303:43090cc0c11063fdf5b270094da05ed6e23ea6ad" "100:43090cc0c11063fdf5b270094da05ed6e23ea6ad"
+Inputs:
+1. `client_id` - Canvas LTI client ID (required)
+2. `title` - Tool title saved in the PyLTI tool record (required)
+3. `tool_key` - Tool key name to reuse or create (required)
+4. `domain` - One of `prod`, `dev`, `beta`, or `test` (default: `prod`)
+5. `deployment_ids` - Optional deployment ID values
+
+Domain mapping:
+1. `prod` and `dev` use issuer `https://canvas.instructure.com` and auth domain `https://sso.canvaslms.com`
+2. `beta` uses issuer `https://canvas.beta.instructure.com` and auth domain `https://sso.beta.canvaslms.com`
+3. `test` uses issuer `https://canvas.test.instructure.com` and auth domain `https://sso.test.canvaslms.com`
+
+Notes:
+1. `prod` is the default if `--domain` is omitted.
+2. `--deployment_ids` (Needs to be set unless the .env value `LTI_CONFIG_DISABLE_DEPLOYMENT_ID_VALIDATION=True` is set)
+   1. You can specify multiple like `--deployment_ids` "303:43090cc0c11063fdf5b270094da05ed6e23ea6ad" "100:43090cc0c11063fdf5b270094da05ed6e23ea6ad"
 These are obtained from the External Apps Page on Canvas
+3. You can optionally override the generated issuer/auth domains using `--platform` and `--auth_domain`. Based on the --domain value and code used domain mapping fill in the values for `platform` and `auth_domin`
+4. Example override usage: This might be used if canvas in future change the values different as described in domain mapping
+
+```sh
+docker exec -it instructor_tools python manage.py manage_pylti \
+    --domain=prod \
+    --platform=canvas.instructure.com \
+    --auth_domain=sso.canvaslms.com \
+    --client_id=<canvas_client_id> \
+    --title="Instructor Productivity Tools" \
+    --tool_key=<tool_key_name>
+```
 
 After this is setup, you should be able to launch into the app from Canvas. You can add other LTI keys through the admin or with this command. Once you launch with a user, you should promote someone to admin with this command, filling in "UPDATE_USERNAME=" with the user email that you want to promote. This will make that first user staff so you can get into the admin UI.
 
