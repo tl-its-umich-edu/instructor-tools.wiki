@@ -141,7 +141,7 @@ Solution: You might need to clear out the database table `canvas_oauth_canvasoau
 
 ***
 
-Error: unauthroized_client
+Error: unauthroized_client\
 Solution: double check whether the CANVAS_OAUTH_CLIENT_SECRET matches the API secret value. Regenerate if needed.
 
 ***
